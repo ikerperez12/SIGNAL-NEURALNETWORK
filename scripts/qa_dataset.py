@@ -56,6 +56,20 @@ def find_missing(images_dir: Path, labels_dir: Path, img_report: Path, lbl_repor
     missing_img = sorted(lbls - imgs)
     pd.DataFrame({"img_without_label": missing_lbl}).to_csv(img_report, index=False)
     pd.DataFrame({"label_without_img": missing_img}).to_csv(lbl_report, index=False)
+
+    # move images without a label to an unlabelled/ folder for potential
+    # pseudo-labelling and remove orphan label files
+    unlabelled = images_dir.parent / "unlabelled"
+    unlabelled.mkdir(exist_ok=True)
+    for stem in missing_lbl:
+        src = images_dir / f"{stem}.jpg"
+        dst = unlabelled / src.name
+        if src.exists():
+            src.rename(dst)
+    for stem in missing_img:
+        orphan = labels_dir / f"{stem}.txt"
+        if orphan.exists():
+            orphan.unlink()
     return len(missing_lbl), len(missing_img)
 
 
@@ -69,6 +83,7 @@ def main() -> None:
 
     (root / "qa").mkdir(exist_ok=True)
     dup_count = hash_duplicates(images / "train", root / "qa" / "duplicates.csv")
+    img_no_label, lbl_no_img = find_missing(
     miss_img, miss_lbl = find_missing(
         images / "train",
         labels / "train",
@@ -77,6 +92,8 @@ def main() -> None:
     )
 
     print("Duplicates:", dup_count)
+    print("Images moved to unlabelled:", img_no_label)
+    print("Orphan labels removed:", lbl_no_img)
     print("Images without label:", miss_img)
     print("Labels without image:", miss_lbl)
 
