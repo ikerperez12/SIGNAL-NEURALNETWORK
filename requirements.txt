@@ -1,0 +1,6 @@
+imagehash
+pillow
+pandas
+tqdm
+opencv-python-headless
+scikit-learn

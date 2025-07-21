@@ -1,0 +1,9 @@
+path: data/traffic_sign_yolo
+train: images/train
+val: images/val
+test: images/test
+names:
+  0: speed_limit
+  1: yield
+  2: mandatory
+  3: other
