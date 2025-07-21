@@ -41,6 +41,14 @@ labels and removes orphan label files. Images without a label are moved
 to an `images/unlabelled/` folder for potential pseudo-labelling. By
 default it expects the dataset at `data/traffic_sign_yolo`, but another
 path can be provided via the `--dataset` argument.
+=======
+## Quality assurance script
+
+The `scripts/qa_dataset.py` script performs basic checks on the YOLO
+training data: it searches for duplicate images, missing labels and
+orphaned label files. By default it expects the dataset at
+`data/traffic_sign_yolo` but another path can be provided via the
+`--dataset` argument.
 
 Run it with:
 

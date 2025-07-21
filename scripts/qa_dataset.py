@@ -70,7 +70,6 @@ def find_missing(images_dir: Path, labels_dir: Path, img_report: Path, lbl_repor
         orphan = labels_dir / f"{stem}.txt"
         if orphan.exists():
             orphan.unlink()
-
     return len(missing_lbl), len(missing_img)
 
 
@@ -85,6 +84,7 @@ def main() -> None:
     (root / "qa").mkdir(exist_ok=True)
     dup_count = hash_duplicates(images / "train", root / "qa" / "duplicates.csv")
     img_no_label, lbl_no_img = find_missing(
+    miss_img, miss_lbl = find_missing(
         images / "train",
         labels / "train",
         root / "qa" / "img_no_lbl.csv",
@@ -94,6 +94,8 @@ def main() -> None:
     print("Duplicates:", dup_count)
     print("Images moved to unlabelled:", img_no_label)
     print("Orphan labels removed:", lbl_no_img)
+    print("Images without label:", miss_img)
+    print("Labels without image:", miss_lbl)
 
 
 if __name__ == "__main__":
